@@ -2,7 +2,9 @@
 
 <!-- [tag]: Web Application、Vite -->
 
-<!-- [description]: 记录Blog网站搭建所用工具及流程 -->
+<!-- [description]: 第一次把这个博客搭起来时，如何选框架、写 Markdown 和部署到 GitHub Pages。 -->
+
+<!-- [date]: 2026-04-15 -->
 
 简单记录一下搭建这个博客的流程。
 

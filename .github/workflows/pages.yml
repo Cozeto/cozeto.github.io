@@ -1,0 +1,155 @@
+name: Pages
+
+"on":
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 22 * * *' # 北京时间每天 06:17
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 作品名（留空仅刷新和部署）
+        type: string
+      kind:
+        description: 类型
+        type: choice
+        options: [anime, manga]
+        default: anime
+      id:
+        description: Bangumi 条目 ID（同名作品可指定）
+        type: string
+      progress:
+        description: 已看集数或话数（留空保留原进度）
+        type: string
+      status:
+        description: 状态（keep 保留原值，新条目默认 active）
+        type: choice
+        options: [keep, active, planned, paused, done]
+        default: keep
+      day:
+        description: 手动排期（周一到周日填 1 到 7）
+        type: string
+      time:
+        description: 北京时间（如 20:30，需同时填星期）
+        type: string
+
+permissions: {}
+
+# Preserve consecutive manual additions. Start each run from the latest main.
+concurrency:
+  group: pages-${{ github.ref }}
+  queue: max
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      source: ${{ steps.diff.outputs.source }}
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Add or edit a title
+        if: github.event_name == 'workflow_dispatch' && inputs.title != ''
+        env:
+          TITLE: ${{ inputs.title }}
+          KIND: ${{ inputs.kind }}
+          SUBJECT_ID: ${{ inputs.id }}
+          PROGRESS: ${{ inputs.progress }}
+          STATUS: ${{ inputs.status }}
+          DAY: ${{ inputs.day }}
+          CLOCK: ${{ inputs.time }}
+        shell: bash
+        run: |
+          args=(add)
+          if [[ "$KIND" == manga ]]; then args+=(--manga); fi
+          if [[ -n "$SUBJECT_ID" ]]; then args+=("--id=$SUBJECT_ID"); fi
+          if [[ -n "$PROGRESS" ]]; then args+=("--progress=$PROGRESS"); fi
+          if [[ -n "$STATUS" && "$STATUS" != keep ]]; then args+=("--status=$STATUS"); fi
+          if [[ -n "$DAY" ]]; then args+=("--day=$DAY"); fi
+          if [[ -n "$CLOCK" ]]; then args+=("--time=$CLOCK"); fi
+          npm run media -- "${args[@]}" -- "$TITLE"
+      - name: Refresh metadata and schedules
+        if: github.event_name != 'workflow_dispatch' || inputs.title == ''
+        run: npm run media -- sync
+      - run: npm run check
+      - name: Check for media changes
+        id: diff
+        run: |
+          echo "source=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- content/media.json content/media-cache.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          name: media-update
+          path: |
+            content/media.json
+            content/media-cache.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: dist
+
+  # No npm packages or project scripts run with a write token.
+  save:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.build.outputs.source }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: media-update
+          path: content
+      - name: Persist just the manifest and last good cache
+        env:
+          MANUAL_EDIT: ${{ github.event_name == 'workflow_dispatch' && inputs.title != '' }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --only -m 'Update media library' -- content/media.json content/media-cache.json
+          if ! git push origin HEAD:refs/heads/main; then
+            if [[ "$MANUAL_EDIT" == true ]]; then
+              echo '::error::清单保存失败，请检查 main 分支保护或新的提交，再重新运行。'
+              exit 1
+            fi
+            echo '::warning::缓存未写回 main。本次仍使用已通过检查的构建。'
+          fi
+
+  deploy:
+    needs: [build, save]
+    if: >-
+      ${{ !cancelled() && needs.build.result == 'success' &&
+          (needs.save.result == 'skipped' || needs.save.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish checked site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

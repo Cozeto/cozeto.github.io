@@ -1,0 +1,25 @@
+{
+  "name": "Kozetor",
+  "url": "https://cozeto.github.io",
+  "github": "https://github.com/Cozeto",
+  "bio": [
+    "南京大学硕士在读，研究方向是三维智能重建相关。"
+  ],
+  "featured": [
+    {
+      "id": "point_cloud_upsampling_2",
+      "title": "点云上采样与曲面细节",
+      "category": "3D Vision · 论文笔记"
+    },
+    {
+      "id": "point_transformer_v3",
+      "title": "Point Transformer V3",
+      "category": "CVPR 2024"
+    },
+    {
+      "id": "flow_matching",
+      "title": "Flow Matching",
+      "category": "ICLR 2023"
+    }
+  ]
+}

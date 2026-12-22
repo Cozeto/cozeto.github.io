@@ -1,37 +1,28 @@
 {
   "name": "cozeto.github.io",
-  "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.14"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist --repo git@github.com:Cozeto/cozeto.github.io.git"
+    "dev": "node --watch-path=src --watch-path=public --watch-path=content --watch-path=scripts scripts/serve.mjs --build",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "media": "node scripts/media.mjs",
+    "note": "node scripts/note.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test"
   },
   "dependencies": {
-    "fuse.js": "^7.1.0",
-    "github-markdown-css": "^5.9.0",
-    "highlight.js": "^11.11.1",
-    "katex": "^0.16.38",
-    "lucide-react": "^0.563.0",
-    "marked": "^12.0.2",
-    "marked-highlight": "^2.2.3",
-    "marked-katex-extension": "^5.1.7",
-    "mermaid": "^11.13.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "react-router-dom": "^7.13.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.0.0",
-    "gh-pages": "^6.3.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
-  },
-  "homepage": "https://cozeto.github.io/"
+    "@fontsource-variable/inter": "5.3.2",
+    "highlight.js": "11.13.0",
+    "katex": "0.18.10",
+    "lucide-static": "1.95.0",
+    "marked": "16.4.2",
+    "marked-highlight": "2.2.4",
+    "marked-katex-extension": "5.1.13",
+    "sanitize-html": "2.19.0"
+  }
 }

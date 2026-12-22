@@ -2,7 +2,11 @@
 
 <!-- [tag]: Paper、Generation、Flow Matching -->
 
-<!-- [description]: 生成方法的数学工具之一Flow Matching学习 -->
+<!-- [description]: 从速度场和连续性方程出发，理解 Flow Matching 怎样在两个概率分布之间搬运样本。 -->
+
+<!-- [date]: 2026-04-15 -->
+
+<!-- [cover]: assets/flow-matching-fig3.png -->
 
 [参考知乎](https://zhuanlan.zhihu.com/p/4116861550)
 [论文](https://arxiv.org/abs/2210.02747)
@@ -64,6 +68,10 @@ $$
 $$
 
 物理意义上就是：**在任意区域内某种守恒量总量的改变，等于从边界进入或离去的数量**。
+
+![扩散路径与最优传输路径的条件采样轨迹](assets/flow-matching-fig3.png)
+
+*图源 [Lipman 等，Flow Matching for Generative Modeling，图 3](https://arxiv.org/pdf/2210.02747v2#page=6)。左侧是扩散路径，右侧是最优传输路径。*
 
 ## Algorithm
 

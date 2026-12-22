@@ -2,7 +2,9 @@
 
 <!-- [tag]: Paper、3D Reconstruction、Edge Reconstruction -->
 
-<!-- [description]: 边缘重建相关 -->
+<!-- [description]: 记录点云基元拟合中，表面分割与边界检测如何配合。 -->
+
+<!-- [date]: 2026-05-12 -->
 
 最近要做边缘重建相关的东西，开一篇大文档记录一下相关知识和论文阅读记录
 

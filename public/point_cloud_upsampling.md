@@ -2,7 +2,13 @@
 
 <!-- [tag]: Paper、3D Reconstruction、Upsampling -->
 
-<!-- [description]: 点云上采样 -->
+<!-- [description]: 从 PU-Net、EC-Net 到 Grad-PU 和 RepKPU，梳理点云加密的思路、监督信号和评估指标。 -->
+
+<!-- [date]: 2026-05-25 -->
+
+<!-- [cover]: assets/grad-pu-fig8.png -->
+
+补充笔记见[点云上采样续篇：新点该落在哪里？](/notes/point_cloud_upsampling_2/)。
 
 ## [CVPR2024]RepKPU: point cloud upsampling with kernel point representation and deformation
 
@@ -14,7 +20,7 @@
 
 SDF 和 UDF 都是常见的距离函数，用以表示点到表面的距离，常用于重建/表面补全等等的任务。
 
-SDF 是有符号距离函数，用以表示点在物体表面内部还是外部，距离表面多远。UDF 为有符号距离函数，用以表示点距离表面的距离。SDF 一般使用在封闭表面场景，如球面，飞机等等这类数据。UDF 携带信息更少，但是更易计算更方便使用，且对开放表面和非水密（watertight）点云更友好。
+SDF 是有符号距离函数，表示点在物体表面内部还是外部，距离表面多远。UDF 是无符号距离函数，只表示点到表面的距离。SDF 一般用在能区分内外的封闭表面场景，如球面。UDF 不需要判断内外，对开放表面和非水密（non-watertight）网格更友好。
 
 有的点云上采样方法会通过上述距离场来修正生成的点，但**从稀疏的点云里去学习这个距离场较为困难**。
 
@@ -107,7 +113,7 @@ PU1K dataset
     ![alt text](assets/image-12.png)
     3. 每一个block的输入会拿到先前不同层级的特征，第一个block输入是l0，第二个block输入是concat(l0,l1)，第三个block输入是concat(l0,l1,l2)，确实不同层级**感受野不同**
     4. 最后transition把concat(l0,l1,l2,l3)特征维度4d->d
-    5. 因为查询点不一定刚好落在插值后的点云位置上，所以对于任意一个xyz坐标，都要能得到特则特征，所以需要**对特征插值**：
+    5. 因为查询点不一定刚好落在插值后的点云位置上，对于任意一个 xyz 坐标，都要能得到对应的特征，所以需要**对特征插值**：
         1. 对一个query point p，在初始插值点云 PI 里找 3 个最近邻；
         2. 用距离倒数作为权重；
         3. 对这 3 个邻居的特征做加权平均。
@@ -120,6 +126,10 @@ PU1K dataset
 如果任务重心偏向于边缘的话，感觉这个距离场可以改出一个**加权距离场**，如果查询点离边缘点更近，那么可以乘一个<1的权重，让这个距离场的梯度沿着向边缘的地方下降
 
 ### 实验评估
+
+![输入点数不同时 Grad-PU 的四倍上采样结果](assets/grad-pu-fig8.png)
+
+*图源 [He 等，Grad-PU，图 8](https://arxiv.org/pdf/2304.11846#page=7)。三列输入分别有 256、2,048 和 4,096 个点，下排是各自做四倍上采样的结果。*
 
 ![alt text](assets/image-4.png)
 作者还用在PU-GAN数据集上训练的模型在ScanObjectNN和KITTI两个真实场景扫描数据集上做了测试，但是这两个数据集没有high-res GT，所以只能肉眼看效果。
@@ -142,7 +152,7 @@ PU1K dataset
 
 1. FPS找中心点
 2. 每个中心点kNN取邻域点构成patch，这里每个patch是可能会有重叠的，所有patch总点数不等于（一般大于）输入点数，所以在测试时需要采样回 $N * r$ 个点
-3. 取完patch后回做归一化，patch中心点作为坐标系原点，除以patch半径把坐标收缩到(-1, 1)
+3. 取完 patch 后会做归一化，以 patch 中心点作为坐标系原点，除以 patch 半径把坐标收缩到单位球内。
 
 提特征是类似pointnet的方法，多尺度特征提取：
 
@@ -157,7 +167,7 @@ PU1K dataset
 
 最后MLP得到预测的点坐标，loss使用的是**EMD loss**(Earth Mover’s Distance,预测和GT算一个最优的一一匹配，让匹配对的点的距离和最小)和repulsion loss，repulsion loss在RepKPU里也有用到：每个点knn找相邻点，然后算之间的距离取反后加权，求和这个值越大惩罚越大，防止点聚在一起
 
-## [ECCV22018]EC-Net: an Edge-aware Point set Consolidation Network
+## [ECCV2018]EC-Net: an Edge-aware Point set Consolidation Network
 
 同样是按patch来做。
 
@@ -182,4 +192,4 @@ PU1K dataset
 1. 距离最近sharp edge的距离d的loss
 2. edge point判断的loss
 3. surface loss，点到mesh的距离，约束点落在表面上
-4. repulsion loss，对比EC-Net加了一个截断阈值，距离超过h就不惩罚
+4. repulsion loss，[EC-Net](https://arxiv.org/abs/1807.06010) 在这里用了截断阈值，距离超过 $h$ 就不惩罚。
