@@ -7,7 +7,7 @@
     "node": ">=22.14"
   },
   "scripts": {
-    "dev": "node --watch-path=src --watch-path=public --watch-path=content --watch-path=scripts scripts/serve.mjs --build",
+    "dev": "node --watch-path=src --watch-path=public --watch-path=content/site.json --watch-path=content/media-news.json --watch-path=scripts scripts/serve.mjs --build",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
     "media": "node scripts/media.mjs",

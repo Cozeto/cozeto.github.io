@@ -88,6 +88,16 @@ test('拒绝错误的清单参数与重复条目', async () => {
   await assert.rejects(sync(['小宇宙', 'Cosmos'], [], { lookup: fixture(), today }), /重复/)
 })
 
+test('看完且集数齐全时复用缓存，重新追番后恢复查询', async()=>{
+  const finished={id:100,title:'小宇宙',status:'done',progress:12}
+  const cache=await sync([finished],[],{today,lookup:fixture()})
+  const saved=await sync([finished],cache,{today,lookup:()=>assert.fail('无需重复请求'),warn:assert.fail})
+  assert.deepEqual(saved,cache)
+  const [again]=await sync([{...finished,status:'active',progress:2}],cache,{today,lookup:fixture()})
+  assert.equal(again.weekday,4)
+  assert.equal(again.progress,2)
+})
+
 test('本地清单的重名作品需要 ID 才能更新进度', async () => {
   const entry = { title: '小宇宙', kind: 'anime' }
   const list = [{ ...entry, id: 100 }, { ...entry, id: 300 }]
@@ -107,4 +117,35 @@ test('章节查询异常时，每批只请求一次日历，未列出的作品�
   const [a, b] = await sync([{ id: 100, title: 'A' }, { id: 101, title: 'B' }], [], { today, lookup })
   assert.equal(hits, 1)
   assert.deepEqual([a.weekday, a.scheduleSource, b.weekday, b.scheduleSource], [4, 'calendar', null, null])
+})
+
+test('系列名与进度独立保存，未填写的进度保持为空，影片没有每周排期', async()=>{
+  const movie={...anime,id:321,date:'2027-02-19',platform:'剧场版'}
+  const lookup=bangumi(async path=>{
+    assert.equal(path,'/v0/subjects/321')
+    return movie
+  })
+  const record={id:321,kind:'anime',series:'小宇宙',title:'小宇宙 剧场版',status:'planned'}
+  const first=await add([],[],record,lookup,today)
+  assert.equal(first.selected.progress,null)
+  assert.equal(first.selected.weekday,null)
+  assert.equal(first.selected.movie,true)
+  const next=await add(first.list,first.data,{id:321,kind:'anime',title:record.title,status:'done'},lookup,today)
+  assert.equal(next.selected.series,'小宇宙')
+  assert.equal(next.selected.status,'done')
+  assert.throws(()=>entryOf({...record,series:' '}))
+})
+
+test('未定首播日的续作不推测每周更新，复刊章节只改变连载信息',async()=>{
+  const lookup=bangumi(async path=>{
+    if(path==='/v0/subjects/100')return anime
+    if(path==='/v0/subjects/200')return {...manga,total_episodes:3}
+    if(path.startsWith('/v0/episodes?')&&path.endsWith('subject_id=200'))return {data:[{airdate:'2026-12-10'},{airdate:'2026-12-01'}]}
+    throw new Error('unexpected request '+path)
+  },msg=>assert.fail(msg))
+  const [season,book]=await sync([{title:'甲',id:100,status:'planned'},{title:'乙',kind:'manga',id:200,progress:8}],[],{today,lookup})
+  assert.equal(season.weekday,null)
+  assert.equal(book.latestDate,'2026-12-10')
+  assert.equal(book.progress,8)
+  assert.equal(book.weekday,null)
 })

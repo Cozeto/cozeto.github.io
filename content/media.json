@@ -1,1 +1,663 @@
-[]
+[
+  {
+    "kind": "manga",
+    "series": "金牌得主",
+    "title": "金牌得主",
+    "id": 307237,
+    "status": "active"
+  },
+  {
+    "kind": "anime",
+    "series": "金牌得主",
+    "title": "金牌得主 第一季",
+    "id": 430699,
+    "status": "done",
+    "progress": 13
+  },
+  {
+    "kind": "anime",
+    "series": "金牌得主",
+    "title": "金牌得主 第二季",
+    "id": 548818,
+    "status": "done",
+    "progress": 9
+  },
+  {
+    "kind": "anime",
+    "series": "金牌得主",
+    "title": "金牌得主 剧场版",
+    "id": 621939,
+    "status": "planned"
+  },
+  {
+    "kind": "manga",
+    "series": "葬送的芙莉莲",
+    "title": "葬送的芙莉莲",
+    "id": 305429,
+    "status": "active"
+  },
+  {
+    "kind": "anime",
+    "series": "葬送的芙莉莲",
+    "title": "葬送的芙莉莲 第一季",
+    "id": 400602,
+    "status": "done",
+    "progress": 28
+  },
+  {
+    "kind": "anime",
+    "series": "葬送的芙莉莲",
+    "title": "葬送的芙莉莲 第二季",
+    "id": 515759,
+    "status": "done",
+    "progress": 10
+  },
+  {
+    "kind": "anime",
+    "series": "葬送的芙莉莲",
+    "title": "葬送的芙莉莲 第三季 黄金乡篇",
+    "id": 638133,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "强风吹拂",
+    "title": "强风吹拂",
+    "id": 248154,
+    "status": "done",
+    "progress": 23
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 第一季",
+    "id": 84171,
+    "status": "done",
+    "progress": 25
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 第二季",
+    "id": 120236,
+    "status": "done",
+    "progress": 25
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 第三季 · 乌野 VS 白鸟泽",
+    "id": 173849,
+    "status": "done",
+    "progress": 10
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 第四季 · TO THE TOP 上",
+    "id": 269918,
+    "status": "done",
+    "progress": 13
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 第四季 · TO THE TOP 下",
+    "id": 295421,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 OVA · 陆 VS 空",
+    "id": 289054,
+    "status": "done",
+    "progress": 2
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 OVA · 列夫参上",
+    "id": 118107,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 OVA · VS 不及格",
+    "id": 144852,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 OVA · 赌在春高上的青春",
+    "id": 212459,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 总集篇 · 结束与开始",
+    "id": 123136,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 总集篇 · 胜者与败者",
+    "id": 128952,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 总集篇 · 才能与感觉",
+    "id": 211522,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 总集篇 · 观念之战",
+    "id": 211523,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 垃圾场决战",
+    "id": 394621,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 VS 小巨人",
+    "id": 396016,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "排球少年",
+    "title": "排球少年 特别篇 · 怪物们的远征",
+    "id": 541282,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 第一季",
+    "id": 13603,
+    "status": "done",
+    "progress": 28
+  },
+  {
+    "kind": "anime",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 众生之门篇",
+    "id": 294880,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 学前篇",
+    "id": 593863,
+    "status": "done",
+    "progress": 6
+  },
+  {
+    "kind": "anime",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 大电影",
+    "id": 159725,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 大电影 2",
+    "id": 442114,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "manga",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 同名漫画",
+    "id": 381146,
+    "status": "active"
+  },
+  {
+    "kind": "manga",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 前传漫画 · 蓝溪镇",
+    "id": 311122,
+    "status": "active"
+  },
+  {
+    "kind": "anime",
+    "series": "罗小黑战记",
+    "title": "罗小黑战记 前传动画 · 蓝溪镇",
+    "id": 732415,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "间谍过家家",
+    "title": "间谍过家家 第一季 · 上",
+    "id": 329906,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "间谍过家家",
+    "title": "间谍过家家 第一季 · 下",
+    "id": 373267,
+    "status": "done",
+    "progress": 13
+  },
+  {
+    "kind": "anime",
+    "series": "间谍过家家",
+    "title": "间谍过家家 第二季",
+    "id": 411427,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "间谍过家家",
+    "title": "间谍过家家 第三季",
+    "id": 498378,
+    "status": "done",
+    "progress": 13
+  },
+  {
+    "kind": "anime",
+    "series": "间谍过家家",
+    "title": "间谍过家家 代号：白",
+    "id": 411428,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "间谍过家家",
+    "title": "间谍过家家 第四季",
+    "id": 719314,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "间谍过家家",
+    "title": "间谍过家家 剧场版第二部",
+    "id": 719323,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "香格里拉边境",
+    "title": "香格里拉边境 第一季",
+    "id": 390980,
+    "status": "done",
+    "progress": 25
+  },
+  {
+    "kind": "anime",
+    "series": "香格里拉边境",
+    "title": "香格里拉边境 第二季",
+    "id": 487684,
+    "status": "done",
+    "progress": 25
+  },
+  {
+    "kind": "anime",
+    "series": "香格里拉边境",
+    "title": "香格里拉边境 第三季",
+    "id": 548905,
+    "status": "planned"
+  },
+  {
+    "kind": "manga",
+    "series": "香格里拉边境",
+    "title": "香格里拉边境 漫画版",
+    "id": 311289,
+    "status": "active",
+    "weekday": 3
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 第一季 · 上半季",
+    "id": 269537,
+    "status": "done",
+    "progress": 6
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 第一季 · 中章",
+    "id": 311724,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 第一季 · 下半季",
+    "id": 291095,
+    "status": "done",
+    "progress": 6
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 第一季 · 终章",
+    "id": 331200,
+    "status": "done",
+    "progress": 2
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 第一季 · 特别篇",
+    "id": 335160,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 第二季",
+    "id": 336268,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 特别篇 · 落子无悔",
+    "id": 575219,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "灵笼",
+    "title": "灵笼 动画电影",
+    "id": 638132,
+    "status": "planned"
+  },
+  {
+    "kind": "manga",
+    "series": "一人之下",
+    "title": "一人之下",
+    "id": 175459,
+    "status": "active"
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 灶门炭治郎 立志篇",
+    "id": 245665,
+    "status": "done",
+    "progress": 26
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 无限列车篇 · 电视版",
+    "id": 350764,
+    "status": "done",
+    "progress": 7
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 游郭篇",
+    "id": 328195,
+    "status": "done",
+    "progress": 11
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 锻刀村篇",
+    "id": 369768,
+    "status": "done",
+    "progress": 11
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 柱训练篇",
+    "id": 441939,
+    "status": "done",
+    "progress": 8
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 无限列车篇 · 剧场版",
+    "id": 291494,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 无限城篇 第一章 · 猗窝座再袭",
+    "id": 501958,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 无限城篇 第二部",
+    "id": 501960,
+    "status": "planned"
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 无限城篇 第三部",
+    "id": 501961,
+    "status": "planned"
+  },
+  {
+    "kind": "manga",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃",
+    "id": 168891,
+    "status": "active"
+  },
+  {
+    "kind": "anime",
+    "series": "鬼灭之刃",
+    "title": "鬼灭之刃 特别上映 · 兄妹的羁绊",
+    "id": 294137,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "擅长捉弄的高木同学",
+    "title": "擅长捉弄的高木同学 第一季",
+    "id": 219200,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "擅长捉弄的高木同学",
+    "title": "擅长捉弄的高木同学 第二季",
+    "id": 271151,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "擅长捉弄的高木同学",
+    "title": "擅长捉弄的高木同学 第三季",
+    "id": 347887,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "擅长捉弄的高木同学",
+    "title": "擅长捉弄的高木同学 剧场版",
+    "id": 347888,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "擅长捉弄的高木同学",
+    "title": "擅长捉弄的高木同学 OVA",
+    "id": 241418,
+    "status": "done",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "series": "干物妹！小埋",
+    "title": "干物妹！小埋 第一季",
+    "id": 120187,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "干物妹！小埋",
+    "title": "干物妹！小埋 第二季 · R",
+    "id": 212775,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "干物妹！小埋",
+    "title": "干物妹！小埋 OAD",
+    "id": 137063,
+    "status": "done",
+    "progress": 2
+  },
+  {
+    "kind": "anime",
+    "series": "敦君与女朋友",
+    "title": "敦君与女朋友",
+    "id": 230940,
+    "status": "done",
+    "progress": 25
+  },
+  {
+    "kind": "anime",
+    "series": "徒然喜欢你",
+    "title": "徒然喜欢你",
+    "id": 208754,
+    "status": "done",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "series": "舞动青春",
+    "title": "舞动青春",
+    "id": 204317,
+    "status": "done",
+    "progress": 24
+  },
+  {
+    "kind": "manga",
+    "series": "舞动青春",
+    "title": "舞动青春",
+    "id": 56770,
+    "status": "active"
+  },
+  {
+    "kind": "anime",
+    "id": 55770,
+    "title": "进击的巨人",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 25
+  },
+  {
+    "kind": "anime",
+    "id": 118335,
+    "title": "进击的巨人 第二季",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "id": 217300,
+    "title": "进击的巨人 第三季",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "id": 263750,
+    "title": "进击的巨人 第三季 Part.2",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 10
+  },
+  {
+    "kind": "anime",
+    "id": 285666,
+    "title": "进击的巨人 最终季",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 16
+  },
+  {
+    "kind": "anime",
+    "id": 331752,
+    "title": "进击的巨人 最终季 Part.2",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 12
+  },
+  {
+    "kind": "anime",
+    "id": 376739,
+    "title": "进击的巨人 最终季 完结篇 前篇",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "id": 415779,
+    "title": "进击的巨人 最终季 完结篇 后篇",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 1
+  },
+  {
+    "kind": "anime",
+    "id": 508708,
+    "title": "剧场版 进击的巨人 完结篇 THE LAST ATTACK",
+    "status": "done",
+    "series": "进击的巨人",
+    "progress": 1
+  }
+]

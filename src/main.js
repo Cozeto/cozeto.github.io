@@ -189,33 +189,102 @@ if(filters.length) {
   applyTag()
 }
 
-if($('.media')) {
+if($('.media-bar')) {
+  const {setupPickers}=await import('./pickers.js')
+  const refreshPickers=setupPickers($('.media-controls'))
   const works=all('.work')
-  const days=all('[data-week]')
-  const kinds=all('[data-type]')
-  const weekday=new Intl.DateTimeFormat('en',{timeZone:'Asia/Shanghai',weekday:'short'}).format(new Date())
-  const current=['','Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(weekday)
-  days[current]?.setAttribute('aria-current','date')
-  function filter(day=-1,kind='all') {
-    days.forEach(b=>{
-      const n=Number(b.dataset.week)
-      b.setAttribute('aria-pressed',String(n===day))
-      $('small',b).textContent=works.filter(w=>(kind==='all'||w.dataset.kind===kind) && (n<0||Number(w.dataset.day)===n)).length+' 部'
+  const tabs=all('[data-status-filter]')
+  const format=$('.format:not(.weekly) select')
+  const days=$('.weekly select')
+  const finder=$('.find-series input')
+  const groups=all('.collection').map(el=>({el,rows:all('.work',el),fold:$('.fold-series',el)}))
+  const normalize=text=>text.normalize('NFKC').toLowerCase().replace(/[\s·！!]/g,'')
+  const expanded=new Set()
+  const grid=$('.collections')
+  const wide=matchMedia('(min-width:821px)')
+  function pack() {
+    grid.classList.toggle('packed',wide.matches)
+    if(!wide.matches) return
+    // Let a long series expand independently of its neighbour.
+    const heights=groups.map(({el})=>el.offsetHeight)
+    groups.forEach(({el},i)=>{
+      if(heights[i]) el.style.gridRowEnd='span '+Math.ceil((heights[i]+20)/6)
     })
-    kinds.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===kind)))
-    for(const w of works) {
-      w.hidden=(day>0 && Number(w.dataset.day)!==day)||(kind!=='all' && w.dataset.kind!==kind)
-    }
-    $('.empty').hidden=works.some(w=>!w.hidden)
   }
-  days.forEach(b=>b.onclick=()=>filter(Number(b.dataset.week),$('.switch [aria-pressed=true]').dataset.type))
-  kinds.forEach(b=>b.onclick=()=>filter(Number($('.week [aria-pressed=true]').dataset.week),b.dataset.type))
-  $('[data-all]').onclick=()=>filter()
+  addEventListener('resize',pack)
+  document.fonts.ready.then(pack)
+  const countdown=$('[data-until]')
+  if (countdown) {
+    const label=countdown.dataset.premiere
+    const tick=()=>{
+      const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date())
+      const left=(Date.parse(countdown.dataset.until)-Date.parse(today))/86400000
+      if(left<0) $('.premiere').hidden=true
+      else countdown.textContent=left?'距'+label+'还有 '+left+' 天':'今天'+label
+    }
+    tick()
+    document.addEventListener('visibilitychange',tick)
+    setInterval(tick,60000)
+  }
+  let status='all'
+  function update() {
+    const terms=finder.value.trim().split(/\s+/).map(normalize)
+    const matched=works.filter(w=>(format.value==='all'||w.dataset.kind===format.value) &&
+      (status==='all'||w.dataset.status===status) && terms.every(t=>normalize(w.dataset.search).includes(t)))
+    const day=days?.value || '0'
+    const filtered=day!=='0'||status!=='all'||format.value!=='all'||finder.value.trim()
+    const visible=new Set(matched.filter(w=>day==='0'||w.dataset.day===day))
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.statusFilter===status)))
+    for(const {el,rows,fold} of groups) {
+      const open=expanded.has(el)
+      rows.forEach((row,i)=>{row.hidden=!visible.has(row)||Boolean(fold&&!filtered&&!open&&i>=3)})
+      el.hidden=rows.every(row=>row.hidden)
+      if(!fold) continue
+      fold.hidden=Boolean(filtered)
+      fold.setAttribute('aria-expanded',String(open))
+      $('span',fold).textContent=open?'收起':'展开其余 '+(rows.length-3)+' 条'
+    }
+    $('.empty').hidden=visible.size>0
+    pack()
+  }
+  function reset() {
+    if(days) days.value='0'
+    finder.value=''
+    status='all'
+    format.value='all'
+    refreshPickers()
+    update()
+  }
+  function reveal() {
+    const target=document.getElementById(location.hash.slice(1))
+    if(target?.classList.contains('work')) {
+      expanded.add(target.closest('.collection'))
+      reset()
+      target.scrollIntoView({block:'center'})
+    }
+  }
+  tabs.forEach(b=>b.onclick=()=>{status=b.dataset.statusFilter;update()})
+  for(const {el,fold} of groups) if(fold) fold.onclick=()=>{
+    if(expanded.has(el)) expanded.delete(el)
+    else expanded.add(el)
+    update()
+    if(!expanded.has(el) && el.getBoundingClientRect().top<72) el.scrollIntoView({block:'start'})
+  }
+  if(days) days.onchange=update
+  finder.oninput=update
+  for(const link of all('.date-list a')) link.onclick=()=>{if(link.hash===location.hash) reveal()}
+  format.onchange=update
+  $('[data-all]').onclick=reset
   for(const img of all('.poster img')) {
     img.onerror=()=>img.remove()
     if(img.complete&&!img.naturalWidth) img.remove()
   }
-  addEventListener('hashchange',()=>filter())
+  addEventListener('hashchange',reveal)
+  results.addEventListener('click',event=>{
+    if(event.target.closest('a')?.hash===location.hash) reveal()
+  })
+  update()
+  reveal()
 }
 
 if($('article')) {

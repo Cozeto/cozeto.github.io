@@ -5,23 +5,25 @@ import { esc, json, site } from '../src/lib.mjs'
 import { readNotes } from '../src/notes.mjs'
 import { layout } from '../src/layout.mjs'
 import { home, library, about, detail } from '../src/pages.mjs'
-import { calendar, types } from '../src/media-page.mjs'
+import { calendar } from '../src/media-page.mjs'
+import { mediaDetails, calendarEvent, mediaIndex } from '../src/media-data.mjs'
 import { sync } from './media.mjs'
 
 if (resolve('.')!==fileURLToPath(new URL('..',import.meta.url)).replace(/[\\/]$/,'')) {
   throw Error('请在项目根目录运行 npm run build')
 }
 const manifest = json('content/media.json')
-const items = await sync(manifest, json('content/media-cache.json'), {offline:true})
+const cache = await sync(manifest, json('content/media-cache.json'), {offline:true})
+const items = mediaDetails(cache, json('content/media-news.json'))
 const notes = readNotes()
 const pages = new Map([
-  ['/', home(notes)], ['/notes/',library(notes)], ['/media/',calendar(items,json('content/media-demo.json'),manifest.length)],
+  ['/', home(notes)], ['/notes/',library(notes)], ['/media/',calendar(items,manifest.length)],
   ['/about/',about(notes)]
 ])
 notes.forEach((n,i) => pages.set(n.href,detail(n,notes[(i+1)%notes.length]!==n?notes[(i+1)%notes.length]:null)))
 const index = [
   ...notes.map(({title,href,summary,tags,search})=>({title,href,summary,tags,search,type:'笔记'})),
-  ...items.map(({title,kind,original,id})=>({title,href:'/media/#work-'+id,summary:original,tags:[],search:'',type:types[kind]}))
+  ...mediaIndex(items)
 ]
 
 function output(path, data) {
@@ -35,7 +37,7 @@ function copy(file, dest) {
 rmSync('dist', {force:true,recursive:true})
 cpSync('public','dist',{recursive:true})
 mkdirSync('dist/static', {recursive:true})
-for(const name of ['main.js','sound.js','style.css']) cpSync('src/'+name,'dist/static/'+name)
+for(const name of ['main.js','sound.js','style.css','pickers.js','pickers.css']) cpSync('src/'+name,'dist/static/'+name)
 copy('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','inter.woff2')
 copy('katex/dist/katex.min.css','katex.min.css')
 copy('katex/dist/fonts','fonts')
@@ -45,6 +47,10 @@ for(const pkg of ['lucide-static','@fontsource-variable/inter','katex','highligh
 }
 
 for(const [path,html] of pages) output(decodeURIComponent(path)+'index.html', html)
+for (const item of items) {
+  const event = calendarEvent(item)
+  if (event) output('/media/'+item.id+'.ics', event)
+}
 output('/search.json', JSON.stringify(index))
 output('/.nojekyll','')
 output('/404.html',layout({path:'/404.html',title:'没有找到这一页',body:`

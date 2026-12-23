@@ -10,6 +10,9 @@ name: Pages
       title:
         description: 作品名（留空仅刷新和部署）
         type: string
+      series:
+        description: 系列名（选填，留空保留原系列）
+        type: string
       kind:
         description: 类型
         type: choice
@@ -65,6 +68,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.title != ''
         env:
           TITLE: ${{ inputs.title }}
+          SERIES: ${{ inputs.series }}
           KIND: ${{ inputs.kind }}
           SUBJECT_ID: ${{ inputs.id }}
           PROGRESS: ${{ inputs.progress }}
@@ -74,6 +78,7 @@ jobs:
         shell: bash
         run: |
           args=(add)
+          if [[ -n "$SERIES" ]]; then args+=("--series=$SERIES"); fi
           if [[ "$KIND" == manga ]]; then args+=(--manga); fi
           if [[ -n "$SUBJECT_ID" ]]; then args+=("--id=$SUBJECT_ID"); fi
           if [[ -n "$PROGRESS" ]]; then args+=("--progress=$PROGRESS"); fi

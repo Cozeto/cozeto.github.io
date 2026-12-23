@@ -10,7 +10,7 @@ GitHub Pages 静态站点，面向 `https://cozeto.github.io/` 根路径。Markd
 | --- | --- |
 | `npm run build` | 从本地文件和最近一次缓存重新生成 `dist/`，不访问 Bangumi |
 | `npm run check` | 构建，检查本地链接，运行测试 |
-| `npm run preview` | 只预览上一次构建的 `dist/` |
+| `npm run preview` | 预览上一次构建的 `dist/`，并启用本机追番编辑 |
 | `npm run media -- sync` | 在线刷新作品资料和排期，再运行构建即可更新页面 |
 
 ## 写一篇笔记
@@ -37,6 +37,8 @@ npm run note -- point-tracking "读论文时的几个问题" "Paper、Point Clou
 
 ## 记录动画与漫画
 
+用 `npm run dev` 或 `npm run preview` 启动服务后，在[追番页](http://127.0.0.1:4173/media/)点击「添加作品」。联网查询番名，勾选季度、动画电影和漫画，填写各自的状态、进度和 10 分制评分。已收录的作品可点铅笔编辑。保存会更新本地清单，发布后评分和进度可见。GitHub Pages 上没有编辑接口。
+
 在 GitHub 的 **Actions → Pages → Run workflow** 填写作品名。漫画将类型改为 `manga`。也可以在本地运行下面的命令。
 
 ```sh
@@ -45,7 +47,7 @@ npm run media -- add "葬送的芙莉莲" --manga --progress 15
 npm run check
 ```
 
-`--preview` 只查询，去掉才会写入清单。没有个人记录时，页面会明确展示独立的示例快照。作品、进度和手动排期随站点公开。详见[追番与漫画](docs/media.md)。
+`--preview` 只查询，去掉才会写入清单。可以按系列归档，区分个人追更和作品休刊状态，也能下载已定档电影的日历文件。作品、进度和手动排期随站点公开。详见[追番与漫画](docs/media.md)。
 
 ## 修改主页和上线
 

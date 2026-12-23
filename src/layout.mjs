@@ -35,6 +35,7 @@ export function layout({ path, title, description, body, image = '/images/city.w
   </script>
   ${article?'<link rel="stylesheet" href="/static/katex.min.css"><link rel="stylesheet" href="/static/highlight.css">':''}
   <link rel="stylesheet" href="/static/style.css">
+  ${path==='/media/'?'<link rel="stylesheet" href="/static/pickers.css">':''}
   <script type="module" src="/static/main.js"></script>
 </head>
 <body class="${home?'home':'inside'}" id="top">
@@ -51,7 +52,7 @@ export function layout({ path, title, description, body, image = '/images/city.w
   <main id="main">${body}</main>
   <footer class="wrap"><span>© ${new Date().getFullYear()} ${brand}</span><a href="/feed.xml">${icon('rss',15)} RSS</a><a href="${site.github}">GitHub ${icon('arrow-up-right',15)}</a><a href="#top" aria-label="回到顶部">${icon('arrow-up',19)}</a></footer>
   <dialog id="search" aria-label="全站搜索">
-    <form method="dialog">${icon('search',22)}<input autofocus type="search" autocomplete="off" aria-label="搜索关键词" placeholder="搜索笔记、正文、动画和漫画"><button aria-label="关闭搜索">${icon('x')}</button></form>
+    <form method="dialog">${icon('search',22)}<input autofocus type="search" autocomplete="off" aria-label="搜索关键词" placeholder="搜索笔记、动画、漫画和电影"><button aria-label="关闭搜索">${icon('x')}</button></form>
     <div class="results" aria-live="polite"></div>
   </dialog>
 </body>

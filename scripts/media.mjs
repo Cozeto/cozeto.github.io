@@ -13,14 +13,17 @@ function check(ok, message) {
 
 export function entryOf(input) {
   const entry = { kind: 'anime', ...(typeof input === 'string' ? { title: input } : input) }
-  const { title, kind, id, progress, weekday, time, status } = entry
-  const allowed = ['title', 'kind', 'id', 'progress', 'weekday', 'time', 'status']
+  const { title, kind, id, progress, weekday, time, status, series, rating } = entry
+  if (series !== undefined) check(typeof series === 'string' && series.trim() && series.length <= 100 && !/[\x00-\x1f]/.test(series), '系列名称无效')
+  const allowed = ['series', 'title', 'kind', 'id', 'progress', 'weekday', 'time', 'status', 'rating']
   for (const field of Object.keys(entry)) check(allowed.includes(field), '不支持字段 ' + field)
   check(typeof title === 'string' && title.trim() && title.length <= 200 && !/[\x00-\x1f]/.test(title),
     '请填写作品名，限 200 个字符')
   check(['anime', 'manga'].includes(kind), 'kind 应为 anime 或 manga')
   if (id !== undefined) check(Number.isSafeInteger(id) && id > 0, 'id 应为正整数')
   if (progress !== undefined) check(Number.isSafeInteger(progress) && progress >= 0, '进度应为非负整数')
+  if (rating !== undefined) check(Number.isInteger(rating*10) && Number.isFinite(rating) && rating>=0 && rating<=10,
+    '评分须为 0 到 10 的数值，最多保留一位小数')
   if (status !== undefined) check(['active', 'planned', 'paused', 'done'].includes(status), '状态无效')
   if (weekday !== undefined) check(Number.isInteger(weekday) && weekday >= 1 && weekday <= 7, '星期应为 1 至 7')
   if (time !== undefined) check(weekday && typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time),
@@ -28,14 +31,19 @@ export function entryOf(input) {
   return { ...entry, title: title.trim() }
 }
 
-const sameWork = (a, b) => a.kind === b.kind && (
+export const sameWork = (a, b) => a.kind === b.kind && (
   a.id && b.id ? a.id === b.id : key(a.query ?? a.title) === key(b.title)
 )
 
 function applySettings(item, entry, today) {
   const result = {
-    ...item, query: entry.title, progress: entry.progress ?? 0, status: entry.status ?? 'active', time: null
+    ...item, query: entry.title, progress: entry.progress ?? null, status: entry.status ?? 'active', time: null
   }
+  if (entry.series) result.series = entry.series.trim()
+  else delete result.series
+  if (entry.rating !== undefined) result.rating = entry.rating
+  else delete result.rating
+  if (item.movie || ['paused', 'done'].includes(result.status)) return Object.assign(result, unscheduled)
   if (entry.weekday) {
     Object.assign(result, {
       weekday: entry.weekday, time: entry.time ?? null, nextDate: null, scheduleSource: 'manual'
@@ -43,7 +51,6 @@ function applySettings(item, entry, today) {
   } else if (item.scheduleSource === 'manual' || (item.nextDate && item.nextDate < today)) {
     Object.assign(result, unscheduled)
   }
-  if (['paused', 'done'].includes(result.status)) Object.assign(result, unscheduled, { time: null })
   return result
 }
 
@@ -55,7 +62,10 @@ export async function sync(entries, cache, {
   for (const entry of entries.map(entryOf)) {
     const old = cache.find(item => sameWork(item, entry))
     let item = old
-    if (!offline) {
+    // Completed, fully cached titles have no future schedule to refresh each day.
+    const complete = old?.status === 'done' && entry.status === 'done' &&
+      (old.movie || (old.total > 0 && entry.progress === old.total))
+    if (!offline && !complete) {
       try {
         item = await lookup({ ...entry, id: entry.id ?? old?.id }, today, old)
       } catch (error) {
@@ -106,8 +116,8 @@ async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
-      manga: { type: 'boolean' }, preview: { type: 'boolean' },
-      progress: { type: 'string' }, status: { type: 'string' }, id: { type: 'string' },
+      series: { type: 'string' }, manga: { type: 'boolean' }, preview: { type: 'boolean' },
+      progress: { type: 'string' }, rating: { type: 'string' }, status: { type: 'string' }, id: { type: 'string' },
       day: { type: 'string' }, time: { type: 'string' }
     }
   })
@@ -119,6 +129,8 @@ async function main() {
   })
   if (command === 'add' && positionals.length === 2) {
     const patch = { title, kind: values.manga ? 'manga' : 'anime' }
+    if (values.series !== undefined) patch.series = values.series
+    if (values.rating !== undefined) patch.rating = values.rating.trim() ? Number(values.rating) : undefined
     if (values.status !== undefined) patch.status = values.status
     if (values.time !== undefined) patch.time = values.time
     for (const arg of ['id', 'day', 'progress']) {
@@ -139,7 +151,7 @@ async function main() {
     if (JSON.stringify(cache) !== JSON.stringify(data)) await save(cacheFile, data)
     console.log('追番与漫画：' + data.length + ' / ' + list.length)
   } else {
-    throw new Error('npm run media -- add "作品名" [--manga] [--id 123] [--progress 3] [--day 2 --time 20:30] [--preview]，或使用 sync / offline')
+    throw new Error('npm run media -- add "作品名" [--series "系列名"] [--manga] [--id 123] [--progress 3] [--day 2 --time 20:30] [--preview]，或使用 sync / offline')
   }
 }
 
